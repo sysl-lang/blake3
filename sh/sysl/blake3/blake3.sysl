@@ -57,6 +57,7 @@
 module sh.sysl.blake3
 
 import sh.sysl.blake3.c
+import sysl.raw.ptr_cast
 import sysl.slices.{as_ptr, as_mut_ptr}
 import sysl.text.from_cstring
 

@@ -81,7 +81,7 @@ implementations alongside the portable one, and expects a build script to detect
 right files to the compiler.
 
 **sysl compiles a package's C declaratively and runs no build script**, so the choice is made in
-`package.hocon` instead: portable everywhere, with only the three portable `.c` files vendored.
+`sysl.hocon` instead: portable everywhere, with only the three portable `.c` files vendored.
 
 ```hocon
 defines {
@@ -111,7 +111,7 @@ conditional in this one.
 ## What it asks of the machine
 
 No allocator, no clock, no file — there is no `malloc`, `calloc` or `free` in any of the three C files,
-which is what makes the caller-owned arrangement possible at all. So `package.hocon` declares no
+which is what makes the caller-owned arrangement possible at all. So `sysl.hocon` declares no
 capabilities.
 
 **That is a claim about what this package asks of sysl, and not a claim that it builds for a bare
@@ -161,7 +161,7 @@ sh/sysl/blake3/
         blake3.h
         blake3_impl.h
         tests.sysl      the ABI and specification facts the layer above depends on
-package.hocon
+sysl.hocon
 ```
 
 **Everything that is C lives in `c/`**, module `sh.sysl.blake3.c`. That is the two-layer shape every
@@ -179,11 +179,11 @@ and `require`s its length — which is the only place the 32 is checked rather t
 
 ## Using it
 
-Name it in your project's `package.hocon` and `sysl build` fetches it:
+Name it in your project's `sysl.hocon` and `sysl build` fetches it:
 
 ```hocon
 dependencies {
-  blake3 { git = "github.com/sysl-lang/blake3", version = "0.1.0" }
+  blake3 { git = "github.com/sysl-lang/blake3", version = "0.1.1" }
 }
 ```
 
