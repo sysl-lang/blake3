@@ -56,28 +56,28 @@ extern "blake3_hasher_init" init(h: *Hasher)
 // Keyed hashing, for a message authentication code. `key` must point at exactly `KEY_LEN` bytes --
 // C's `const uint8_t key[32]` is a pointer with a comment and checks nothing, which is the whole
 // reason the module above takes a slice and measures it.
-extern "blake3_hasher_init_keyed" init_keyed(h: *Hasher, key: *u8)
+extern "blake3_hasher_init_keyed" init_keyed(h: *Hasher, key: *const u8)
 
 // Key derivation. `context` is a NUL-terminated string that should be a hardcoded, globally unique
 // application identifier -- not a password, and not anything supplied at run time.
-extern "blake3_hasher_init_derive_key" init_derive_key(h: *Hasher, context: *u8)
+extern "blake3_hasher_init_derive_key" init_derive_key(h: *Hasher, context: *const u8)
 
 // Key derivation from a context that is not NUL-terminated, which is what a sysl string is.
-extern "blake3_hasher_init_derive_key_raw" init_derive_key_raw(h: *Hasher, context: *u8,
+extern "blake3_hasher_init_derive_key_raw" init_derive_key_raw(h: *Hasher, context: *const u8,
                                                                context_len: usize)
 
 // ## Absorbing and finalising
 
-extern "blake3_hasher_update" update(h: *Hasher, input: *u8, input_len: usize)
+extern "blake3_hasher_update" update(h: *Hasher, input: *const u8, input_len: usize)
 
 // **Finalising does not consume the hasher**, which is unusual and is worth knowing: the state is
 // untouched, so a caller may finalise, keep pushing, and finalise again. The module above leans on
 // that for `Hasher.finish`.
-extern "blake3_hasher_finalize" finalize(h: *Hasher, out: *u8, out_len: usize)
+extern "blake3_hasher_finalize" finalize(h: *const Hasher, out: *u8, out_len: usize)
 
 // The output stream from an arbitrary offset. BLAKE3's extended output is seekable, so this reads the
 // same bytes `finalize` would have produced had it been asked for `seek + out_len` of them.
-extern "blake3_hasher_finalize_seek" finalize_seek(h: *Hasher, seek: u64, out: *u8,
+extern "blake3_hasher_finalize_seek" finalize_seek(h: *const Hasher, seek: u64, out: *u8,
                                                    out_len: usize)
 
 extern "blake3_hasher_reset" reset(h: *Hasher)
