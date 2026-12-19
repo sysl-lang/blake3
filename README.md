@@ -183,7 +183,7 @@ Name it in your project's `sysl.hocon` and `sysl build` fetches it:
 
 ```hocon
 dependencies {
-  blake3 { git = "github.com/sysl-lang/blake3", version = "0.1.2" }
+  blake3 { git = "github.com/sysl-lang/blake3", version = "0.1.3" }
 }
 ```
 

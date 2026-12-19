@@ -43,7 +43,7 @@ c const
 opaque struct Hasher
 
 // The version string of the vendored implementation, as a NUL-terminated C string.
-extern "blake3_version" version() -> *u8
+extern "blake3_version" version() -> *const u8
 
 // ## The three modes
 //
